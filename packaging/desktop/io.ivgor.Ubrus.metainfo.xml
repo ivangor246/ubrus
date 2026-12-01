@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.ubrus.Ubrus</id>
+  <id>io.ivgor.Ubrus</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
   <name>Ubrus</name>
@@ -91,9 +91,9 @@
       <image type="source" width="1000" height="650" xml:lang="id">https://raw.githubusercontent.com/ivangor246/ubrus/main/docs/assets/editor-id.png</image>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">org.ubrus.Ubrus.desktop</launchable>
+  <launchable type="desktop-id">io.ivgor.Ubrus.desktop</launchable>
   <provides><binary>ubrus</binary></provides>
-  <developer id="org.ubrus">
+  <developer id="io.ivgor">
     <name>Ubrus contributors</name>
     <name xml:lang="ru">Участники проекта Ubrus</name>
     <name xml:lang="cs">Přispěvatelé projektu Ubrus</name>

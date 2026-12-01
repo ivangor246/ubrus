@@ -114,9 +114,9 @@ def stage_metadata(stage: Path, recipe: dict) -> None:
     (stage / 'meta/snap.yaml').write_text(
         yaml.safe_dump(metadata, sort_keys=False), encoding='utf-8'
     )
-    copy_file(Path('packaging/desktop/org.ubrus.Ubrus.svg'), gui / 'icon.svg')
-    desktop = Path('packaging/desktop/org.ubrus.Ubrus.desktop').read_text(encoding='utf-8')
-    desktop = desktop.replace('Icon=org.ubrus.Ubrus', 'Icon=${SNAP}/meta/gui/icon.svg')
+    copy_file(Path('packaging/desktop/io.ivgor.Ubrus.svg'), gui / 'icon.svg')
+    desktop = Path('packaging/desktop/io.ivgor.Ubrus.desktop').read_text(encoding='utf-8')
+    desktop = desktop.replace('Icon=io.ivgor.Ubrus', 'Icon=${SNAP}/meta/gui/icon.svg')
     (gui / 'ubrus.desktop').write_text(desktop, encoding='utf-8')
 
 

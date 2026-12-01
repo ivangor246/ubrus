@@ -12,6 +12,8 @@ jobs:
   release:
     needs: check
     runs-on: ubuntu-24.04
+    concurrency:
+      group: github-release-${{ github.ref }}
     permissions:
       contents: write
     steps:
@@ -38,11 +40,20 @@ jobs:
       - name: Publish the verified artifacts
         env:
           GH_TOKEN: ${{ github.token }}
+          FORCED_TAG_UPDATE: ${{ github.event.forced }}
         run: |
           tag="$GITHUB_REF_NAME"
+          tag_ref="refs/tags/$tag"
+          current_commit=$(git ls-remote origin "$tag_ref" "$tag_ref^{}" |
+            awk '/\^\{\}$/ { peeled = $1; next } { direct = $1 } END { print (peeled ? peeled : direct) }')
+          built_commit=$(git rev-parse HEAD)
+          if [[ "$current_commit" != "$built_commit" ]]; then
+            echo "Release tag $tag no longer points to $built_commit." >&2
+            exit 1
+          fi
           assets=(ubrus-amd64.deb ubrus-linux-amd64.tar.gz ubrus-extension.zip SHA256SUMS)
           if draft=$(gh release view "$tag" --json isDraft --jq .isDraft); then
-            if [[ "$draft" == false ]]; then
+            if [[ "$draft" == false && "$FORCED_TAG_UPDATE" != true ]]; then
               checked=$(mktemp -d)
               for asset in "${assets[@]}"; do
                 gh release download "$tag" --pattern "$asset" --dir "$checked"
@@ -52,9 +63,12 @@ jobs:
             fi
           else
             gh release create "$tag" --draft --verify-tag --generate-notes
+            draft=true
           fi
           (cd dist/github && gh release upload "$tag" --clobber "${assets[@]}")
-          gh release edit "$tag" --draft=false
+          if [[ "$draft" == true ]]; then
+            gh release edit "$tag" --draft=false
+          fi
 
   snap:
     needs: release

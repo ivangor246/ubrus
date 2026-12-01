@@ -9,7 +9,7 @@ use std::{
 macro_rules! icons {
     ($($name:literal),*) => { fn svg(name: &str) -> &'static str { match name {
         $($name => include_str!(concat!("../../extension/icons/",$name,"-symbolic.svg")),)*
-        _ => include_str!("../../packaging/desktop/org.ubrus.Ubrus.svg")
+        _ => include_str!("../../packaging/desktop/io.ivgor.Ubrus.svg")
     }} };
 }
 icons!(

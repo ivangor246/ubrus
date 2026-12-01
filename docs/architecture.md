@@ -15,7 +15,7 @@ Each GNOME session runs one controller. Launching Ubrus again opens the existing
 
 The native app sends a single still image for all monitors through the wallpaper portal. Animation and per-monitor assignments use the Shell extension. The strict Snap prefers the extension for still images too.
 
-Shell reads the proposed scene over `org.ubrus.Ubrus.Wallpaper1`. The controller saves the assignment after Shell confirms it. The Snap uses a watched file to notify Shell of changes.
+Shell reads the proposed scene over `io.ivgor.Ubrus.Wallpaper1`. The controller saves the assignment after Shell confirms it. The Snap uses a watched file to notify Shell of changes.
 
 Shell starts the renderer and places its windows. Monitors playing the same file at the same speed share a decoder. Each monitor keeps its own crop and brightness. Shell shows a poster until the first frame is ready and stops the renderer when the session locks.
 

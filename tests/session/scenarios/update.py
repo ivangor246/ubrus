@@ -50,7 +50,7 @@ def check_update(session, start_shell):
     app = session.spawn(str(exe))
     window = SettingsWindow()
     wait_for('saved theme before update', window.dark)
-    wait_for('controller', lambda: session.owns_name('org.ubrus.Ubrus'))
+    wait_for('controller', lambda: session.owns_name('io.ivgor.Ubrus'))
     os.replace(new / 'usr/bin/ubrus', exe)
     os.replace(
         new / 'usr/share/gnome-shell/extensions/wallpaper@ubrus.org/metadata.json',

@@ -19,8 +19,8 @@ jobs:
       - name: Validate release metadata
         run: |
           /usr/bin/python3 packaging/check-release.py
-          desktop-file-validate packaging/desktop/org.ubrus.Ubrus.desktop
-          appstreamcli validate --no-net packaging/desktop/org.ubrus.Ubrus.metainfo.xml
+          desktop-file-validate packaging/desktop/io.ivgor.Ubrus.desktop
+          appstreamcli validate --no-net packaging/desktop/io.ivgor.Ubrus.metainfo.xml
       - run: make check
       - name: Install the isolated desktop test dependencies
         run: |

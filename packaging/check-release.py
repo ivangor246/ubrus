@@ -21,7 +21,7 @@ def check_versions(tag: str | None) -> str:
     archive = Path(snap['parts']['rust-deps']['source']).name
     if archive != f'rust-{rust_version}-x86_64-unknown-linux-gnu.tar.xz':
         raise SystemExit(f'Snap toolchain {archive} does not match Rust {rust_version} for amd64')
-    component = ET.parse('packaging/desktop/org.ubrus.Ubrus.metainfo.xml')
+    component = ET.parse('packaging/desktop/io.ivgor.Ubrus.metainfo.xml')
     releases = component.findall('releases/release')
     sources = {
         'Cargo.lock': next(p['version'] for p in lock['package'] if p['name'] == 'ubrus'),
@@ -48,11 +48,11 @@ def check_snap(path: Path, version: str) -> None:
     if manifest.get('architectures') != ['amd64']:
         raise SystemExit(f'{path}: expected the amd64 build')
     slot = manifest['slots']['wallpaper']
-    if (slot['interface'], slot['bus'], slot['name']) != ('dbus', 'session', 'org.ubrus.Ubrus'):
+    if (slot['interface'], slot['bus'], slot['name']) != ('dbus', 'session', 'io.ivgor.Ubrus'):
         raise SystemExit(f'{path}: unexpected wallpaper D-Bus slot')
     if 'wallpaper' not in manifest['apps']['ubrus'].get('slots', []):
         raise SystemExit(f'{path}: wallpaper slot is missing from the app')
-    metainfo = Path('packaging/desktop/org.ubrus.Ubrus.metainfo.xml')
+    metainfo = Path('packaging/desktop/io.ivgor.Ubrus.metainfo.xml')
     if member(f'usr/share/metainfo/{metainfo.name}') != metainfo.read_bytes():
         raise SystemExit(f'{path}: AppStream metadata differs from the release source')
     archive = member('share/ubrus/ubrus-extension.zip')

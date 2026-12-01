@@ -34,11 +34,13 @@ For a code change, start with the [architecture](architecture.md) and [test guid
 
 3. Tag the release commit and push the matching `v<version>` tag. GitHub runs CI, installs the DEB on Ubuntu 24.04 and 26.04, then publishes the DEB, standalone archive, extension ZIP and `SHA256SUMS`. A retry can resume a draft. [Release workflow](https://github.com/ivangor246/ubrus/blob/main/.github/workflows/release.yml)
 
+A force-push that moves an existing release tag rebuilds and replaces its downloads after the package checks pass. This requires a mutable GitHub release. Any changed Snap upload receives a new Store revision, even when the version and tag stay the same.
+
 ## Snap Store
 
 ### Publisher setup
 
-- Register `ubrus` with the publishing account if needed. Request Store approval for the `wallpaper` slot on the session bus (`org.ubrus.Ubrus`). The host GNOME Shell extension uses it to talk to the confined app. [D-Bus interface](https://snapcraft.io/docs/reference/interfaces/dbus-interface/)
+- Register `ubrus` with the publishing account if needed. Request Store approval for the `wallpaper` slot on the session bus (`io.ivgor.Ubrus`). The host GNOME Shell extension uses it to talk to the confined app. [D-Bus interface](https://snapcraft.io/docs/reference/interfaces/dbus-interface/)
 - In the listing, specify Ubuntu GNOME 24.04 and 26.04 on amd64 and explain how to install the bundled extension. The localized screenshots are in `docs/assets/`.
 - Create the GitHub environments below. In each, set `SNAPCRAFT_STORE_CREDENTIALS` using `snapcraft export-login` scoped to `--snaps=ubrus`, the channel and ACLs shown. Set an expiry and rotate the credentials before it. Restrict deployments to release tags, require a reviewer for stable and set the repository variable `SNAP_STORE_ENABLED=true`. [Snapcraft credentials](https://documentation.ubuntu.com/snapcraft/latest/reference/commands/export-login/)
 

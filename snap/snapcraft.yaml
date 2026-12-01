@@ -19,7 +19,7 @@ platforms:
 apps:
   ubrus:
     command: bin/ubrus
-    desktop: usr/share/applications/org.ubrus.Ubrus.desktop
+    desktop: usr/share/applications/io.ivgor.Ubrus.desktop
     extensions: [gnome]
     autostart: ubrus-login.desktop
     slots: [wallpaper]
@@ -28,7 +28,7 @@ slots:
   wallpaper:
     interface: dbus
     bus: session
-    name: org.ubrus.Ubrus
+    name: io.ivgor.Ubrus
 parts:
   rust-deps:
     plugin: nil

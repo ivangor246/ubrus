@@ -142,8 +142,8 @@ export default class Wallpaper extends Extension {
 
     panelAction(command) {
         if (!this.controller.online) {
-            const snapIds = ['ubrus_ubrus.desktop', 'ubrus_org.ubrus.Ubrus.desktop'];
-            const nativeId = 'org.ubrus.Ubrus.desktop';
+            const snapIds = ['ubrus_ubrus.desktop', 'ubrus_io.ivgor.Ubrus.desktop'];
+            const nativeId = 'io.ivgor.Ubrus.desktop';
             const ids = this.scene.snap ? [...snapIds, nativeId] : [nativeId, ...snapIds];
             const app = ids.map(id => Gio.DesktopAppInfo.new(id)).find(Boolean);
             if (!app) return;
@@ -151,7 +151,7 @@ export default class Wallpaper extends Extension {
             app.launch([],null);
             return;
         }
-        call('org.ubrus.Ubrus','/org/ubrus/Ubrus/Wallpaper','org.ubrus.Ubrus.Wallpaper1',
+        call('io.ivgor.Ubrus','/io/ivgor/Ubrus/Wallpaper','io.ivgor.Ubrus.Wallpaper1',
             'Panel',new GLib.Variant('(s)',[command]),this.cancel).catch(e => console.warn(e.message));
     }
 

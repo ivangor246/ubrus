@@ -29,7 +29,7 @@ mkdir -p -m 700 "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
 gsettings set org.gnome.desktop.interface enable-animations false
 mkdir -p "$XDG_DATA_HOME/applications" "$XDG_RUNTIME_DIR/downloads"
 printf 'XDG_DOWNLOAD_DIR="%s"\n' "$XDG_RUNTIME_DIR/downloads" > "$XDG_CONFIG_HOME/user-dirs.dirs"
-cp packaging/desktop/org.ubrus.Ubrus.desktop "$XDG_DATA_HOME/applications/"
+cp packaging/desktop/io.ivgor.Ubrus.desktop "$XDG_DATA_HOME/applications/"
 export GIO_USE_VFS=local GVFS_DISABLE_FUSE=1
 if test -f "$HOME/.cache/gstreamer-1.0/registry.x86_64.bin"; then
     mkdir -p "$XDG_CACHE_HOME/gstreamer-1.0"

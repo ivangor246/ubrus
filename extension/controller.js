@@ -1,9 +1,9 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-const BUS = 'org.ubrus.Ubrus';
-const PATH = '/org/ubrus/Ubrus/Wallpaper';
-const IFACE = 'org.ubrus.Ubrus.Wallpaper1';
+const BUS = 'io.ivgor.Ubrus';
+const PATH = '/io/ivgor/Ubrus/Wallpaper';
+const IFACE = 'io.ivgor.Ubrus.Wallpaper1';
 
 export function call(name, path, iface, method, args, cancel) {
     return new Promise((ok, fail) =>

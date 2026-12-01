@@ -11,10 +11,10 @@ use std::{
     rc::Rc,
 };
 
-pub const BUS: &str = "org.ubrus.Ubrus";
-const PATH: &str = "/org/ubrus/Ubrus/Wallpaper";
-const IFACE: &str = "org.ubrus.Ubrus.Wallpaper1";
-const XML: &str = r#"<node><interface name="org.ubrus.Ubrus.Wallpaper1">
+pub const BUS: &str = "io.ivgor.Ubrus";
+const PATH: &str = "/io/ivgor/Ubrus/Wallpaper";
+const IFACE: &str = "io.ivgor.Ubrus.Wallpaper1";
+const XML: &str = r#"<node><interface name="io.ivgor.Ubrus.Wallpaper1">
 <method name="Panel"><arg type="s" direction="in"/></method>
 <method name="Scene"><arg type="s" direction="out"/></method>
 <method name="Status"><arg type="s" direction="out"/></method><method name="Refresh"/>
@@ -168,15 +168,15 @@ impl Control {
             .register_object(PATH, &info)
             .method_call(move |_, sender, _, _, name, args, reply| {
                 let Some(c) = weak.upgrade() else {
-                    reply.return_dbus_error("org.ubrus.Closed", "Closing");
+                    reply.return_dbus_error("io.ivgor.Ubrus.Closed", "Closing");
                     return;
                 };
                 match name {
                     "Scene" if !c.writable => {
-                        reply.return_dbus_error("org.ubrus.InvalidProfile", "Invalid saved profile")
+                        reply.return_dbus_error("io.ivgor.Ubrus.InvalidProfile", "Invalid saved profile")
                     }
                     "Report" | "Panel" if sender != Some(&*c.peer.borrow()) => {
-                        reply.return_dbus_error("org.ubrus.WrongPeer", "Expected GNOME Shell")
+                        reply.return_dbus_error("io.ivgor.Ubrus.WrongPeer", "Expected GNOME Shell")
                     }
                     "Panel" => {
                         use super::{Action, Command, Preference};
@@ -194,14 +194,14 @@ impl Control {
                             "enable" | "disable" => Command::Action(Action::Enabled(name == "enable"), None, size),
                             "show" | "hide" => Command::Action(Action::Visible(name == "show"), None, size),
                             _ => {
-                                reply.return_dbus_error("org.ubrus.UnknownCommand", "Unknown panel action");
+                                reply.return_dbus_error("io.ivgor.Ubrus.UnknownCommand", "Unknown panel action");
                                 return;
                             }
                         };
                         if panel.try_send(super::Command::Panel(Box::new(command))).is_ok() {
                             reply.return_value(None);
                         } else {
-                            reply.return_dbus_error("org.ubrus.Closed", "Controller closing");
+                            reply.return_dbus_error("io.ivgor.Ubrus.Closed", "Controller closing");
                         }
                     }
                     "Scene" => reply.return_value(Some(&(c.scene().to_string(),).to_variant())),
@@ -221,7 +221,7 @@ impl Control {
                         }
                         reply.return_value(None);
                     }
-                    _ => reply.return_dbus_error("org.ubrus.UnknownMethod", name),
+                    _ => reply.return_dbus_error("io.ivgor.Ubrus.UnknownMethod", name),
                 }
             })
             .build()?;
